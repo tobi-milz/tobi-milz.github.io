@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ミステリーギフト 🎁</title>
+<style>
+  :root {
+    --cream: #f7f0e6;
+    --paper: #fffaf3;
+    --hojicha: #8b5a3c;
+    --hojicha-dark: #5e3a24;
+    --hojicha-light: #c89b7b;
+    --ribbon: #d9534f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--hojicha-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card {
+    position: relative;
+    width: min(88vw, 380px);
+    background: var(--paper);
+    border-radius: 28px;
+    padding: 40px 28px 36px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(94, 58, 36, 0.15);
+    z-index: 2;
+  }
+  .label {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    color: var(--hojicha-light);
+    margin-bottom: 18px;
+  }
+
+  /* Gift box */
+  .gift {
+    width: 150px;
+    height: 150px;
+    margin: 10px auto 22px;
+    position: relative;
+    cursor: pointer;
+    animation: wiggle 2.4s ease-in-out infinite;
+    border: none;
+    background: none;
+  }
+  .gift .box {
+    position: absolute; bottom: 0; left: 15px;
+    width: 120px; height: 90px;
+    background: var(--hojicha);
+    border-radius: 6px;
+  }
+  .gift .lid {
+    position: absolute; top: 34px; left: 5px;
+    width: 140px; height: 32px;
+    background: var(--hojicha-dark);
+    border-radius: 6px;
+    transition: transform 0.6s cubic-bezier(.5,-0.4,.5,1.4), opacity 0.6s;
+  }
+  .gift .ribbon-v {
+    position: absolute; top: 34px; left: 65px;
+    width: 20px; height: 116px;
+    background: var(--ribbon);
+  }
+  .gift .bow {
+    position: absolute; top: 12px; left: 50px;
+    width: 50px; height: 26px;
+    transition: transform 0.6s cubic-bezier(.5,-0.4,.5,1.4), opacity 0.6s;
+  }
+  .gift .bow::before, .gift .bow::after {
+    content: ""; position: absolute; top: 0;
+    width: 24px; height: 24px;
+    border: 7px solid var(--ribbon);
+    border-radius: 50% 50% 0 50%;
+  }
+  .gift .bow::before { left: -4px; transform: rotate(45deg); }
+  .gift .bow::after  { right: -4px; transform: rotate(-135deg) scaleY(-1); }
+
+  .gift.open { animation: none; }
+  .gift.open .lid { transform: translateY(-70px) rotate(-18deg); opacity: 0; }
+  .gift.open .bow { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+
+  .hint {
+    font-size: 15px;
+    color: var(--hojicha);
+  }
+  .hint small { display: block; font-size: 12px; color: var(--hojicha-light); margin-top: 4px; }
+
+  /* Reveal */
+  .reveal { display: none; }
+  .reveal.show { display: block; animation: pop 0.7s cubic-bezier(.2,1.4,.4,1) both; }
+  .cup { font-size: 64px; margin-bottom: 8px; }
+  .congrats {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .prize {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .prize strong {
+    display: inline-block;
+    margin: 6px 0;
+    padding: 6px 16px;
+    font-size: 21px;
+    color: var(--paper);
+    background: var(--hojicha);
+    border-radius: 999px;
+  }
+  .en {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--hojicha-light);
+    font-style: italic;
+  }
+  .ticket {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px dashed #e7d6c4;
+    font-size: 12px;
+    color: var(--hojicha-light);
+    line-height: 1.8;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed; top: -20px;
+    width: 10px; height: 14px;
+    border-radius: 2px;
+    z-index: 1;
+    animation: fall linear forwards;
+  }
+
+  @keyframes wiggle {
+    0%, 80%, 100% { transform: rotate(0); }
+    84% { transform: rotate(-6deg); }
+    88% { transform: rotate(6deg); }
+    92% { transform: rotate(-4deg); }
+    96% { transform: rotate(3deg); }
+  }
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gift, .reveal.show { animation: none; }
+    .confetti { display: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="label">MYSTERY GIFT</p>
+
+    <div id="before">
+      <button class="gift" id="gift" aria-label="ギフトを開ける">
+        <span class="box"></span>
+        <span class="ribbon-v"></span>
+        <span class="lid"></span>
+        <span class="bow"></span>
+      </button>
+      <p class="hint">タップして開けてね！<small>Tap to open</small></p>
+    </div>
+
+    <div class="reveal" id="reveal">
+      <div class="cup">🍵</div>
+      <p class="congrats">おめでとう！🎉</p>
+      <p class="prize">
+        <strong>Tobiとのほうじ茶デート</strong><br>
+        が当たりました！
+      </p>
+      <p class="en">You won a hojicha date with Tobi!</p>
+      <div class="ticket">
+        有効期限：なし<br>
+        ※あとで変更できません笑
+      </div>
+    </div>
+  </main>
+
+<script>
+  const gift = document.getElementById('gift');
+  const before = document.getElementById('before');
+  const reveal = document.getElementById('reveal');
+  const colors = ['#8b5a3c', '#c89b7b', '#d9534f', '#e8c39e', '#5e3a24'];
+
+  function confetti() {
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = 2 + Math.random() * 2 + 's';
+      c.style.animationDelay = Math.random() * 0.5 + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 5000);
+    }
+  }
+
+  gift.addEventListener('click', () => {
+    if (gift.classList.contains('open')) return;
+    gift.classList.add('open');
+    setTimeout(() => {
+      before.style.display = 'none';
+      reveal.classList.add('show');
+      confetti();
+    }, 650);
+  }, { once: true });
+</script>
+</body>
+</html>
